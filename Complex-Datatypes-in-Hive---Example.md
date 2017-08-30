@@ -4,20 +4,7 @@
   3. struct - struct elements can be accessed through '.'
 
 # Create a table in Hive with the complex data types:
-
-hive> CREATE TABLE employeedata(empid int, ename string,
-
- skillset array<string>,
-
- phone map<string,string>, address struct<street:string,city:string,pin:string>)
-
- ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t'
-
- COLLECTION ITEMS TERMINATED BY ','
-
- MAP KEYS TERMINATED BY ':'
-
- LINES TERMINATED BY '\n';
+  
 
 # Save below data in local path under complexdata.txt (fields terminated by '\t')
 
@@ -49,8 +36,6 @@ hive> CREATE TABLE employeedata(empid int, ename string,
 
 8327456137
 
-Time taken: 0.319 seconds, Fetched: 3 row(s)
-
 **hive> select phone['OC'] from employeedata;**
 
 8327350236
@@ -66,7 +51,6 @@ Time taken: 0.319 seconds, Fetched: 3 row(s)
 4604 cason cove
 
 16100 greater houston
-
 
 **hive> select address.pin from employeedata;**
 
